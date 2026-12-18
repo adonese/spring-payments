@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hosted checkout · Payments lab</title>
+  <link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<main>
+  <header>Simulated PSP / Checkout</header>
+  <h1 th:text="|AED ${displayAmount}|">Amount</h1>
+  <p>Choose a test outcome. The PSP will send a signed event directly to the payment service.</p>
+  <small>Checkout session</small>
+  <code th:text="${checkout.sessionId}"></code>
+  <form method="post" th:action="@{/checkout/{id}(id=${checkout.request.paymentId})}">
+    <input type="hidden" name="sessionId" th:value="${checkout.sessionId}">
+    <div th:if="${decision == null}">
+      <button name="outcome" value="SUCCEEDED">Approve payment</button>
+      <button class="secondary" name="outcome" value="FAILED">Decline payment</button>
+    </div>
+    <button th:if="${decision != null}" name="outcome" th:value="${decision.outcome}"
+            th:text="|Resend ${decision.outcome} webhook|"></button>
+  </form>
+  <hr>
+  <a target="_blank" rel="noopener" th:href="${receipt}">Check status without paying ↗</a>
+</main>
+</body>
+</html>

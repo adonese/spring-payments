@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a payment · Payments lab</title>
+  <link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<main>
+  <header>Merchant / Sandbox</header>
+  <h1>Create a payment</h1>
+  <p>Use test data only. This local demo moves no money.</p>
+  <form id="create">
+    <label>Order reference<input name="reference" maxlength="80" required></label>
+    <label>Amount in fils (AED)<input name="amount" type="number" min="1" max="999999999" value="15000" required></label>
+    <button>Create checkout</button>
+  </form>
+  <p role="alert" id="error"></p>
+  <section hidden id="result">
+    <hr>
+    <small>Payment ID</small>
+    <code id="paymentId"></code>
+    <a class="action" id="checkout">Continue to simulated PSP →</a>
+    <p><a id="status" target="_blank" rel="noopener">Inspect payment JSON</a></p>
+  </section>
+  <script>
+    const form = document.querySelector('#create');
+    const errorBox = document.querySelector('#error');
+    const submit = form.querySelector('button');
+    let key = crypto.randomUUID();
+    form.elements.reference.value = 'ORD-' + key.slice(0, 8);
+    form.addEventListener('input', () => { key = crypto.randomUUID(); });
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      errorBox.textContent = '';
+      const payment = {merchantReference: form.elements.reference.value,
+                       amount: Number(form.elements.amount.value), currency: 'AED'};
+      try {
+        const response = await fetch('/api/v1/payments', {
+          method: 'POST', headers: {'Content-Type': 'application/json', 'Idempotency-Key': key},
+          body: JSON.stringify(payment)
+        });
+        if (!response.ok) throw Error('Payment request failed (HTTP ' + response.status + '). Check both services and retry.');
+        const data = await response.json();
+        document.querySelector('#paymentId').textContent = data.paymentId;
+        document.querySelector('#checkout').href = data.redirectUrl;
+        document.querySelector('#status').href = '/api/v1/payments/' + data.paymentId;
+        form.hidden = true;
+        document.querySelector('#result').hidden = false;
+      } catch (e) {
+        errorBox.textContent = e.message;
+        submit.disabled = false;
+      }
+    };
+  </script>
+</main>
+</body>
+</html>

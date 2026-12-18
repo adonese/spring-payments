@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+body{margin:0;background:#eff3f1;color:#112f2d;font:16px/1.5 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,480px);min-width:0;background:white;border-radius:20px;box-shadow:0 12px 38px #123e3812;padding:clamp(22px,6vw,40px)}
+header{font:600 12px ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+header:before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:linear-gradient(115deg,#0e7263 44%,white 44%,white 53%,#52b79a 53%)}
+h1{letter-spacing:-.04em;font-size:32px;line-height:1.14;margin:32px 0 12px}
+p,small{color:#516766;overflow-wrap:anywhere}
+small{display:block;margin-top:12px}
+label{display:block;margin-top:18px;font-weight:600;font-size:14px}
+input,button,.action{display:block;width:100%;padding:13px 16px;font:inherit;border-radius:10px}
+input{border:1px solid #abc3be;margin-top:6px;color:inherit;font-weight:400}
+a{color:#096c59}
+button,.action{border:none;color:white;text-decoration:none;text-align:center;font-weight:600;background:#096c59;cursor:pointer;margin-top:22px}
+button:hover,.action:hover{background:#094e43}
+button.secondary{background:#f6eeed;color:#9c3626;margin-top:10px}
+hr{border:0;border-top:1px dashed #c4d0d0;margin:20px 0}
+code{display:block;font-size:13px;overflow-wrap:anywhere}
+[hidden]{display:none}
+[role=alert]{color:#a12820}
+button:disabled{opacity:.55}

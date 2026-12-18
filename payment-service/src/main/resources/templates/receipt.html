@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment status · Payments lab</title>
+  <link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<main>
+  <header>Merchant / Payment status</header>
+  <h1 th:text="${payment.status}">Payment status</h1>
+  <p th:text="|${payment.merchantReference} · AED ${displayAmount}|"></p>
+  <small>Payment ID</small>
+  <code th:text="${payment.paymentId}"></code>
+  <hr>
+  <p>This page reads the stored payment. Only a verified PSP event can change the outcome.</p>
+  <a th:href="@{/api/v1/payments/{id}(id=${payment.paymentId})}">Inspect payment JSON</a>
+  <a class="action" href="/">New payment</a>
+</main>
+</body>
+</html>
